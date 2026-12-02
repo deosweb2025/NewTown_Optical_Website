@@ -125,18 +125,21 @@ const FrameShapes = () => {
   const displayShapes = [...shapes, ...shapes];
 
   return (
-    <section className="py-16 md:py-24 bg-secondary relative overflow-hidden">
+    <section className="py-20 md:py-28 bg-[#070b14] relative overflow-hidden border-y border-primary-light/15">
       {/* Premium Background Effects */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/20 via-secondary to-secondary opacity-80 pointer-events-none"></div>
-      <div className="absolute -left-[10%] top-[20%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[100px] pointer-events-none"></div>
-      <div className="absolute -right-[10%] bottom-[10%] w-[30%] h-[30%] rounded-full bg-accent/10 blur-[100px] pointer-events-none"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/15 via-[#070b14] to-[#070b14] opacity-80 pointer-events-none"></div>
+      <div className="absolute -left-[10%] top-[20%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[120px] pointer-events-none"></div>
+      <div className="absolute -right-[10%] bottom-[10%] w-[30%] h-[30%] rounded-full bg-primary-light/10 blur-[120px] pointer-events-none"></div>
 
-      <div className="container mx-auto px-4 md:px-8 max-w-7xl mb-12 relative z-10">
-        <h2 className="text-3xl md:text-4xl font-playfair font-bold text-white text-center mb-4 heading-underline inline-block w-full">
-          Find Your Perfect Frame
+      <div className="container mx-auto px-4 md:px-8 max-w-7xl mb-14 relative z-10 text-center">
+        <span className="inline-block text-primary-light text-xs font-semibold uppercase tracking-[0.3em] mb-3">
+          Silhouettes &amp; Craft
+        </span>
+        <h2 className="text-3xl md:text-5xl font-script font-semibold text-white text-center mb-4 heading-underline inline-block w-full">
+          Find Your <span className="italic font-normal gold-gradient-text">Perfect Frame</span>
         </h2>
-        <p className="text-slate-300 text-center max-w-2xl mx-auto">
-          Explore our collection organized by shape to find the perfect match for your face.
+        <p className="text-slate-400 text-center max-w-2xl mx-auto text-sm md:text-base">
+          Explore our curated silhouettes tailored to complement every facial contour with effortless balance.
         </p>
       </div>
 
@@ -147,10 +150,10 @@ const FrameShapes = () => {
         >
           {displayShapes.map((shape, idx) => (
             <div key={`${shape.name}-${idx}`} className="flex flex-col items-center justify-center min-w-[140px] md:min-w-[180px] cursor-pointer group/item">
-              <div className="w-32 h-32 md:w-40 md:h-40 bg-white/5 backdrop-blur-md rounded-full flex items-center justify-center mb-6 transition-all duration-500 hover:bg-white/10 hover:shadow-[0_0_30px_rgba(255,255,255,0.1)] border border-white/10 hover:border-white/30 hover:-translate-y-2">
+              <div className="w-32 h-32 md:w-40 md:h-40 bg-white/[0.03] backdrop-blur-md rounded-full flex items-center justify-center mb-5 transition-all duration-500 hover:bg-primary/10 hover:shadow-[0_0_35px_rgba(228,193,113,0.2)] border border-primary-light/20 hover:border-primary-light/60 hover:-translate-y-2">
                 {shape.svg}
               </div>
-              <span className="font-semibold text-slate-200 text-lg transition-colors group-hover/item:text-white">{shape.name}</span>
+              <span className="font-medium tracking-[0.15em] uppercase text-slate-300 text-xs md:text-sm transition-colors group-hover/item:text-primary-light">{shape.name}</span>
             </div>
           ))}
         </div>

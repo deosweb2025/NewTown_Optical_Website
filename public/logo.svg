@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="newtownGold" x1="10" y1="15" x2="90" y2="85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e4c171"/>
+      <stop offset="50%" stop-color="#b88933"/>
+      <stop offset="100%" stop-color="#f0d78c"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="24" fill="#070b14"/>
+  <rect x="8" y="8" width="84" height="84" rx="18" stroke="url(#newtownGold)" stroke-width="2.5" stroke-opacity="0.45"/>
+  <!-- Luxury Eyewear Silhouette -->
+  <path d="M17 48 C17 38, 42 38, 44 48 C44 58, 17 58, 17 48 Z" stroke="url(#newtownGold)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M56 48 C58 38, 83 38, 83 48 C83 58, 56 58, 56 48 Z" stroke="url(#newtownGold)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Nose Bridge & Temples -->
+  <path d="M44 47 Q50 41 56 47" stroke="url(#newtownGold)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M17 45 L11 42" stroke="url(#newtownGold)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M83 45 L89 42" stroke="url(#newtownGold)" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Precision Iris & Diamond Crown -->
+  <circle cx="30.5" cy="48" r="3" fill="url(#newtownGold)"/>
+  <circle cx="69.5" cy="48" r="3" fill="url(#newtownGold)"/>
+  <path d="M50 26 L53 31 L50 36 L47 31 Z" fill="url(#newtownGold)"/>
+</svg>

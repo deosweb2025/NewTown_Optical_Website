@@ -10,4 +10,18 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|react-router-dom|react-router)/ },
+            { name: 'motion-vendor', test: /node_modules[\\/]framer-motion/ },
+            { name: 'gsap-vendor', test: /node_modules[\\/]gsap/ },
+            { name: 'icons-vendor', test: /node_modules[\\/]lucide-react/ },
+          ],
+        },
+      },
+    },
+  },
 })

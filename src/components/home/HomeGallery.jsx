@@ -45,12 +45,12 @@ const HomeGallery = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-20 md:py-32 bg-white">
+    <section ref={sectionRef} className="py-20 md:py-32 bg-background">
       <div className="container mx-auto px-4 md:px-8 max-w-7xl">
         <div className="flex flex-col items-center text-center mb-12 md:mb-16">
           <SectionHeading 
             subtitle="Showcase"
-            title={<span className="font-script font-normal tracking-wide text-secondary">Our Latest <span className="text-primary">Collections</span></span>}
+            title={<span className="font-script font-semibold tracking-wide text-secondary">Our Latest <span className="italic font-normal text-primary">Collections</span></span>}
             className="mb-0"
             centered={true}
           />
@@ -67,7 +67,7 @@ const HomeGallery = () => {
               <div 
                 key={index}
                 ref={el => { if (el) imagesRef.current[index] = el; }}
-                className={`relative group overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 cursor-pointer ${gridClass}`}
+                className={`relative group overflow-hidden shadow-md hover:shadow-2xl border border-primary/15 hover:border-primary-light/50 transition-all duration-500 cursor-pointer ${gridClass}`}
                 onClick={() => setSelectedImage(img)}
               >
                 <img
@@ -77,12 +77,12 @@ const HomeGallery = () => {
                 />
                 
                 {/* Gradient Overlay for Text Readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 md:p-8">
-                  <div className="transform translate-y-8 group-hover:translate-y-0 transition-transform duration-500 ease-out">
-                    <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/90 text-primary shadow-lg mb-3">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#070b14]/90 via-[#070b14]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-6 md:p-8">
+                  <div className="transform translate-y-6 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                    <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary-light text-[#070b14] shadow-lg mb-3">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                     </span>
-                    <h4 className="text-white font-bold text-xl md:text-2xl tracking-wide drop-shadow-md">
+                    <h4 className="text-white font-script font-semibold text-2xl md:text-3xl tracking-wide drop-shadow-md">
                       {index === 0 ? "Latest Arrivals" : index === 1 ? "Designer Frames" : index === 2 ? "Sunglasses" : "Premium Lenses"}
                     </h4>
                   </div>
@@ -95,7 +95,7 @@ const HomeGallery = () => {
         <div className="mt-12 flex justify-center">
           <Link
             to="/gallery"
-            className="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3 rounded-full font-medium transition-colors"
+            className="inline-block border border-primary text-primary hover:bg-[#070b14] hover:text-primary-light hover:border-[#070b14] px-8 py-3 rounded-full text-xs uppercase tracking-[0.2em] font-semibold transition-all duration-300"
           >
             View Full Gallery
           </Link>

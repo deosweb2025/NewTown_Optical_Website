@@ -1,32 +1,34 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #0284c7; /* Sky 600 */
-  --color-primary-light: #38bdf8; /* Sky 400 */
-  --color-secondary: #0f172a; /* Slate 900 */
-  --color-accent: #f59e0b;
-  --color-background: #ffffff;
-  --color-surface: #f8fafc;
+  --color-primary: #b88933; /* Champagne Gold */
+  --color-primary-light: #e4c171; /* Luminous Gold */
+  --color-primary-pale: #f0d78c; /* Soft Gold */
+  --color-secondary: #070b14; /* Obsidian */
+  --color-accent: #d4af37; /* Metallic Gold */
+  --color-background: #faf9f6; /* Warm Alabaster */
+  --color-surface: #f4f1ea; /* Soft Cream */
   --color-text: #0f172a;
-  --color-muted: #64748b;
-  --color-border: #e2e8f0;
-  --font-script: 'Playball', cursive;
+  --color-muted: #5c6473;
+  --color-border: #e5dfd3;
+  --font-script: 'Cormorant Garamond', 'Playfair Display', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @keyframes expandLine {
   from { width: 0; opacity: 0; }
-  to { width: 80px; opacity: 1; }
+  to { width: 84px; opacity: 1; }
 }
 
 @keyframes drawLineLeft {
   0% { width: 0; opacity: 0; }
-  100% { width: 80px; opacity: 1; }
+  100% { width: 84px; opacity: 1; }
 }
 
 .heading-underline {
   position: relative;
-  padding-bottom: 0.5rem;
-  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .heading-underline::after {
@@ -35,20 +37,18 @@
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  height: 3px;
-  background-color: var(--color-primary);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary-light), var(--color-primary), transparent);
   border-radius: 9999px;
   animation: expandLine 1s ease-out forwards;
-  /* Add an animation delay to ensure it plays nicely on scroll, or we use a scroll trigger class */
 }
 
-/* For left-aligned headings */
 .heading-underline-left::after {
   left: 0;
   transform: none;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light), transparent);
 }
 
-/* Class to trigger animation when in view */
 .animate-line::after {
   animation: expandLine 1s ease-out forwards;
 }
@@ -63,10 +63,17 @@ html {
 
 body {
   margin: 0;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-sans);
   color: var(--color-text);
   background-color: var(--color-background);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(184, 137, 51, 0.22);
+  color: #070b14;
 }
 
 * {
@@ -78,16 +85,23 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-surface);
+  background: #070b14;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-muted);
+  background: linear-gradient(180deg, #b88933, #e4c171);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+  background: #f0d78c;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f0d78c 0%, #e4c171 45%, #b88933 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @keyframes borderSnake {
@@ -102,10 +116,10 @@ body {
 .premium-card {
   position: relative;
   overflow: hidden;
-  border-radius: 1rem;
+  border-radius: 1.25rem;
   background-color: transparent;
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid transparent;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid rgba(184, 137, 51, 0.14);
 }
 
 .premium-card::before {
@@ -114,16 +128,18 @@ body {
   z-index: 0;
   left: 50%;
   top: 50%;
-  width: 150%;
-  height: 150%;
+  width: 160%;
+  height: 160%;
   background: conic-gradient(
     transparent 0deg,
-    transparent 270deg,
-    var(--color-primary-light) 360deg
+    transparent 265deg,
+    rgba(228, 193, 113, 0.75) 330deg,
+    rgba(184, 137, 51, 0.9) 360deg
   );
   transform: translate(-50%, -50%) rotate(0deg);
-  animation: borderSnake 3s linear infinite;
-  opacity: 1;
+  animation: borderSnake 4.5s linear infinite;
+  opacity: 0.65;
+  transition: opacity 0.4s;
 }
 
 .premium-card::after {
@@ -132,17 +148,21 @@ body {
   z-index: 1;
   inset: 1px;
   background: #ffffff;
-  border-radius: calc(1rem - 1px);
+  border-radius: calc(1.25rem - 1px);
   transition: background 0.5s;
 }
 
 .premium-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.15);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -15px rgba(184, 137, 51, 0.2);
+}
+
+.premium-card:hover::before {
+  opacity: 1;
 }
 
 .premium-card:hover::after {
-  background: linear-gradient(180deg, #ffffff 0%, #f0f7fb 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #fcfaf4 100%);
 }
 
 .premium-card-dark {
@@ -150,8 +170,8 @@ body {
   overflow: hidden;
   border-radius: 1.5rem;
   background-color: transparent;
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid transparent;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid rgba(228, 193, 113, 0.14);
 }
 
 .premium-card-dark::before {
@@ -160,15 +180,18 @@ body {
   z-index: 0;
   left: 50%;
   top: 50%;
-  width: 150%;
-  height: 150%;
+  width: 160%;
+  height: 160%;
   background: conic-gradient(
     transparent 0deg,
     transparent 270deg,
-    #38bdf8 360deg
+    #e4c171 335deg,
+    #b88933 360deg
   );
   transform: translate(-50%, -50%) rotate(0deg);
-  animation: borderSnake 3s linear infinite;
+  animation: borderSnake 4.5s linear infinite;
+  opacity: 0.65;
+  transition: opacity 0.4s;
 }
 
 .premium-card-dark::after {
@@ -176,18 +199,22 @@ body {
   position: absolute;
   z-index: 1;
   inset: 1px;
-  background: #09111c;
+  background: #0b111e;
   border-radius: calc(1.5rem - 1px);
   transition: background 0.5s;
 }
 
 .premium-card-dark:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.15);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px -15px rgba(228, 193, 113, 0.18);
+}
+
+.premium-card-dark:hover::before {
+  opacity: 1;
 }
 
 .premium-card-dark:hover::after {
-  background: #0d1624;
+  background: #101828;
 }
 
 @keyframes crystal-shine {
@@ -196,5 +223,14 @@ body {
 }
 
 .animate-crystal-shine {
-  animation: crystal-shine 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: crystal-shine 3.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes slow-zoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.06); }
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 12s ease-out infinite alternate;
 }

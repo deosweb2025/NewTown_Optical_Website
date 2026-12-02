@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { siteData } from "../../data/siteData";
 import Logo from "../common/Logo";
 
@@ -26,39 +26,53 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/90 backdrop-blur-md shadow-sm py-2" : "bg-white py-3"
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+        scrolled
+          ? "bg-[#070b14]/92 backdrop-blur-xl border-b border-primary-light/20 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] py-2.5"
+          : "bg-[#070b14]/80 backdrop-blur-md border-b border-white/10 py-3.5"
       }`}
     >
       <div className="container mx-auto px-4 md:px-8 max-w-7xl flex items-center justify-between">
         <Link to="/" className="flex items-center">
-          <Logo />
+          <Logo dark />
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
-          {siteData.navigation.map((item) => (
-            <Link
-              key={item.name}
-              to={item.path}
-              className={`text-sm font-medium transition-colors hover:text-primary ${
-                location.pathname === item.path ? "text-primary" : "text-muted"
-              }`}
-            >
-              {item.name}
-            </Link>
-          ))}
+        <nav className="hidden md:flex items-center gap-9">
+          {siteData.navigation.map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <Link
+                key={item.name}
+                to={item.path}
+                className={`relative text-xs font-medium uppercase tracking-[0.2em] transition-colors py-1 ${
+                  isActive
+                    ? "text-primary-light"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                {item.name}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-gold-underline"
+                    className="absolute left-0 right-0 -bottom-1 h-[1.5px] bg-gradient-to-r from-transparent via-primary-light to-transparent"
+                  />
+                )}
+              </Link>
+            );
+          })}
           <a
             href={`tel:${siteData.contact.phone}`}
-            className="bg-primary text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-primary/90 transition-colors"
+            className="group relative inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.15em] text-[#070b14] bg-gradient-to-r from-[#f0d78c] via-[#e4c171] to-[#b88933] hover:brightness-110 transition-all duration-300 shadow-[0_4px_20px_rgba(228,193,113,0.3)]"
           >
-            Call Us
+            <Phone size={14} className="transition-transform group-hover:rotate-12" />
+            <span>Call Us</span>
           </a>
         </nav>
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-text p-2 -mr-2"
+          className="md:hidden text-primary-light p-2 -mr-2 rounded-lg hover:bg-white/5 transition-colors"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle Menu"
         >
@@ -70,26 +84,33 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 w-full bg-white shadow-lg border-t border-border md:hidden"
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="absolute top-full left-0 w-full bg-[#070b14]/98 backdrop-blur-xl shadow-2xl border-t border-primary-light/20 md:hidden"
           >
-            <div className="flex flex-col py-4">
+            <div className="flex flex-col py-5 px-6 gap-1">
               {siteData.navigation.map((item) => (
                 <Link
                   key={item.name}
                   to={item.path}
-                  className={`px-8 py-3 font-medium ${
+                  className={`px-4 py-3.5 rounded-xl text-sm uppercase tracking-[0.18em] font-medium transition-colors ${
                     location.pathname === item.path
-                      ? "text-primary bg-primary/5"
-                      : "text-text"
+                      ? "text-primary-light bg-primary/10 border border-primary-light/20"
+                      : "text-slate-300 hover:text-white hover:bg-white/5"
                   }`}
                 >
                   {item.name}
                 </Link>
               ))}
+              <a
+                href={`tel:${siteData.contact.phone}`}
+                className="mt-3 flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-semibold uppercase tracking-[0.18em] text-[#070b14] bg-gradient-to-r from-[#f0d78c] via-[#e4c171] to-[#b88933]"
+              >
+                <Phone size={15} />
+                <span>Call {siteData.contact.phone}</span>
+              </a>
             </div>
           </motion.div>
         )}

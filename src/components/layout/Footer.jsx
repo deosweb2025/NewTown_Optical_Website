@@ -5,23 +5,23 @@ import Logo from "../common/Logo";
 
 const Footer = () => {
   return (
-    <footer className="relative bg-[#050b14] text-slate-300 pt-20 pb-8 overflow-hidden border-t border-white/5">
+    <footer className="relative bg-[#070b14] text-slate-300 pt-20 pb-8 overflow-hidden border-t border-primary-light/20">
       {/* Premium Texture & Lighting Effects */}
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] mix-blend-screen pointer-events-none z-0"></div>
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-[100px] mix-blend-screen pointer-events-none z-0"></div>
-      
+      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-primary-light/10 rounded-full blur-[100px] mix-blend-screen pointer-events-none z-0"></div>
+
       {/* Marble Texture Image */}
-      <div 
-        className="absolute inset-0 opacity-40 mix-blend-luminosity pointer-events-none z-0" 
-        style={{ 
+      <div
+        className="absolute inset-0 opacity-30 mix-blend-luminosity pointer-events-none z-0"
+        style={{
           backgroundImage: `url(${footerTexture})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
       ></div>
-      
+
       {/* Dark gradient overlay to ensure text readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050b14] via-[#050b14]/80 to-[#050b14]/40 z-0"></div>
+      <div className="absolute inset-0 bg-gradient-to-t from-[#070b14] via-[#070b14]/85 to-[#070b14]/50 z-0"></div>
 
       <div className="container relative z-10 mx-auto px-4 md:px-8 max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
@@ -35,13 +35,13 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="flex flex-col gap-4">
-            <h4 className="text-lg font-semibold text-white">Quick Links</h4>
-            <nav className="flex flex-col gap-2">
+            <h4 className="text-lg font-script font-semibold tracking-wide text-primary-light">Quick Links</h4>
+            <nav className="flex flex-col gap-2.5">
               {siteData.navigation.map((item) => (
                 <Link
                   key={item.name}
                   to={item.path}
-                  className="text-sm hover:text-white transition-colors w-fit"
+                  className="text-sm text-slate-400 hover:text-primary-light transition-colors w-fit"
                 >
                   {item.name}
                 </Link>
@@ -51,13 +51,13 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div className="flex flex-col gap-4">
-            <h4 className="text-lg font-semibold text-white">Contact Us</h4>
-            <div className="flex flex-col gap-2 text-sm text-slate-400">
-              <p>{siteData.location.address}</p>
-              <a href={`tel:${siteData.contact.phone}`} className="hover:text-white transition-colors">
+            <h4 className="text-lg font-script font-semibold tracking-wide text-primary-light">Contact Us</h4>
+            <div className="flex flex-col gap-2.5 text-sm text-slate-400">
+              <p className="leading-relaxed">{siteData.location.address}</p>
+              <a href={`tel:${siteData.contact.phone}`} className="hover:text-primary-light transition-colors">
                 Phone: {siteData.contact.phone}
               </a>
-              <a href={`mailto:${siteData.contact.email}`} className="hover:text-white transition-colors break-all">
+              <a href={`mailto:${siteData.contact.email}`} className="hover:text-primary-light transition-colors break-all">
                 Email: {siteData.contact.email}
               </a>
             </div>
@@ -65,8 +65,8 @@ const Footer = () => {
 
           {/* Map */}
           <div className="flex flex-col gap-4">
-            <h4 className="text-lg font-semibold text-white">Find Us</h4>
-            <div className="w-full h-32 rounded-lg overflow-hidden relative grayscale hover:grayscale-0 transition-all duration-500">
+            <h4 className="text-lg font-script font-semibold tracking-wide text-primary-light">Find Us</h4>
+            <div className="w-full h-36 rounded-xl overflow-hidden relative border border-primary-light/20 grayscale hover:grayscale-0 transition-all duration-500">
               <iframe
                 src={siteData.location.mapUrl}
                 width="100%"
